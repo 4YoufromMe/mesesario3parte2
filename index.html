@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8e6f3">
+
+  <title>Love Vinyl | Para Noemí 💗</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Fondo decorativo -->
+  <div class="background">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="stars" id="stars"></div>
+
+  <!-- Pantalla de bienvenida -->
+  <section class="welcome" id="welcome">
+
+    <div class="welcome-content">
+
+      <div class="welcome-vinyl">
+        <div class="welcome-vinyl-center">💗</div>
+      </div>
+
+      <div class="welcome-sparkle">✦ ♡ ✧</div>
+
+      <h1>Para ti, Noemí</h1>
+
+      <p>
+        Hay canciones que simplemente se escuchan...
+        <br><br>
+        Y hay otras que inevitablemente
+        me recuerdan a ti.
+      </p>
+
+      <button class="welcome-btn" id="enterBtn">
+        ♫ Escucha lo que siento por ti ♡
+      </button>
+
+      <span class="welcome-footer">
+        Hecho con todo mi amor ♡
+      </span>
+
+    </div>
+
+  </section>
+
+  <!-- Reproductor principal -->
+  <main class="music-app" id="musicApp">
+
+    <header class="app-header">
+
+      <div class="logo">
+        ♡ Love Vinyl
+      </div>
+
+      <div class="header-decoration">
+        Nuestra pequeña historia musical ✨
+      </div>
+
+    </header>
+
+    <!-- Vinilo izquierdo -->
+    <div class="vinyl-zone vinyl-zone-left">
+
+      <div class="vinyl-shell" id="currentShell">
+        <div class="vinyl spinning" id="currentVinyl">
+          <div class="vinyl-cover">
+            <img id="currentCover" alt="Portada de canción">
+          </div>
+          <div class="vinyl-hole"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Vinilo derecho -->
+    <div class="vinyl-zone vinyl-zone-right">
+
+      <div class="vinyl-shell" id="nextShell">
+        <div class="vinyl spinning" id="nextVinyl">
+          <div class="vinyl-cover">
+            <img id="nextCover" alt="Portada siguiente">
+          </div>
+          <div class="vinyl-hole"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Contenido central -->
+    <section class="player-container">
+
+      <div class="player-card">
+
+        <div class="music-label">
+          ✧ NUESTRA PLAYLIST ✧
+        </div>
+
+        <div class="playing-status">
+          <span class="status-dot"></span>
+          <span id="statusText">Lista para escuchar</span>
+        </div>
+
+        <div class="song-information" id="songInfo">
+
+          <div class="small-heart">♡</div>
+
+          <h1 id="songTitle">Nuestra canción</h1>
+
+          <h2 id="songArtist">Un recuerdo especial</h2>
+
+          <p id="songCounter">Canción 1 de 3</p>
+
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="progress-container">
+
+          <input
+            type="range"
+            id="progress"
+            min="0"
+            max="100"
+            value="0"
+            aria-label="Progreso de la canción"
+          >
+
+          <div class="time-container">
+            <span id="currentTime">0:00</span>
+            <span id="duration">0:00</span>
+          </div>
+
+        </div>
+
+        <!-- Controles -->
+        <div class="controls">
+
+          <button
+            class="control-btn secondary"
+            id="shuffleBtn"
+            aria-label="Reproducción aleatoria"
+            aria-pressed="false"
+            title="Aleatorio"
+          >
+            ⇄
+          </button>
+
+          <button
+            class="control-btn"
+            id="prevBtn"
+            aria-label="Canción anterior"
+          >
+            ⏮
+          </button>
+
+          <button
+            class="control-btn play-btn"
+            id="playBtn"
+            aria-label="Reproducir"
+          >
+            ▶
+          </button>
+
+          <button
+            class="control-btn"
+            id="nextBtn"
+            aria-label="Siguiente canción"
+          >
+            ⏭
+          </button>
+
+          <button
+            class="control-btn secondary"
+            id="repeatBtn"
+            aria-label="Repetir canción"
+            aria-pressed="false"
+            title="Repetir canción"
+          >
+            ↻
+          </button>
+
+        </div>
+
+        <!-- Dedicatoria -->
+        <button class="dedication-btn" id="dedicationBtn">
+          💌 Una pequeña nota para ti
+        </button>
+
+        <div class="bottom-message">
+          Cada canción guarda un pedacito de nosotros ♡
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Dedicatoria emergente -->
+    <div class="modal" id="dedicationModal">
+
+      <div
+        class="modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+
+        <button
+          class="close-modal"
+          id="closeModal"
+          aria-label="Cerrar dedicatoria"
+        >
+          ×
+        </button>
+
+        <div class="letter-icon">💌</div>
+
+        <h2 id="modalTitle">Para ti, mi amor</h2>
+
+        <p id="dedicationText"></p>
+
+        <div class="letter-signature">
+          Con amor, Efrén ♡
+        </div>
+
+      </div>
+
+    </div>
+
+    <audio id="audio" preload="metadata"></audio>
+
+  </main>
+
+  <script src="canciones.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
